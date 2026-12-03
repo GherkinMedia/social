@@ -8,14 +8,14 @@
 <style>body{font:16px/1.5 -apple-system,Segoe UI,Arial,sans-serif;color:#1c2126;background:#fff;padding:32px}</style>
 </head>
 <body>
-<p>Connecting Zoom to the chatbot…</p>
+<p>Connecting Zoom to PickleBot…</p>
 <script>
 // Zoom only returns to an https address. This page passes Zoom's sign-in result straight on to the
-// chatbot running on this computer. It keeps nothing, and it only ever goes to that one fixed address.
+// live PickleBot server. It keeps nothing, and it only ever goes to that one fixed address.
 (function () {
   var q = new URLSearchParams(location.search), out = new URLSearchParams();
   ["code", "state", "error", "error_description"].forEach(function (k) { if (q.has(k)) out.set(k, q.get(k)); });
-  location.replace("http://localhost:4321/api/connect/zoom/callback?" + out.toString());
+  location.replace("https://picklebot.scooterseo.com/api/connect/zoom/callback?" + out.toString());
 })();
 </script>
 </body>
